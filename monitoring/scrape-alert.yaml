@@ -1,0 +1,32 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: stream-api
+  namespace: stream-analytics
+  labels: {release: monitor}
+spec:
+  selector:
+    matchLabels: {app: stream-api}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 5s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: stream-anomalies
+  namespace: stream-analytics
+  labels: {release: monitor}
+spec:
+  groups:
+    - name: stream.analytics
+      interval: 10s
+      rules:
+        - alert: StreamAnomalyBurst
+          expr: sum(increase(stream_anomalies_total{namespace="stream-analytics"}[1m])) > 5
+          labels:
+            severity: warning
+            namespace: stream-analytics
+          annotations:
+            summary: "За минуту сервис отметил больше пяти аномалий"

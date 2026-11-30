@@ -1,0 +1,65 @@
+{
+  "stream": "cache-ab-1130",
+  "snapshot_sha256": "a6b62fc088d0b875a2ccac8e80b2989aca28cff1027f23c0139cc23240f8611e",
+  "runs": [
+    {
+      "pair": 1,
+      "mode": "off",
+      "responses": 4000,
+      "mean_ms": 0.587013,
+      "p95_ms": 1.548
+    },
+    {
+      "pair": 1,
+      "mode": "hot",
+      "responses": 4000,
+      "mean_ms": 0.2984385,
+      "p95_ms": 0.432
+    },
+    {
+      "pair": 2,
+      "mode": "hot",
+      "responses": 4000,
+      "mean_ms": 0.27796150000000003,
+      "p95_ms": 0.391
+    },
+    {
+      "pair": 2,
+      "mode": "off",
+      "responses": 4000,
+      "mean_ms": 0.32724549999999997,
+      "p95_ms": 0.446
+    },
+    {
+      "pair": 3,
+      "mode": "off",
+      "responses": 4000,
+      "mean_ms": 0.35639425,
+      "p95_ms": 0.545
+    },
+    {
+      "pair": 3,
+      "mode": "hot",
+      "responses": 4000,
+      "mean_ms": 0.27938850000000004,
+      "p95_ms": 0.398
+    },
+    {
+      "pair": 4,
+      "mode": "hot",
+      "responses": 4000,
+      "mean_ms": 0.289866,
+      "p95_ms": 0.462
+    },
+    {
+      "pair": 4,
+      "mode": "off",
+      "responses": 4000,
+      "mean_ms": 0.3494115,
+      "p95_ms": 0.486
+    }
+  ],
+  "mean_off_ms": 0.4050160625,
+  "mean_hot_ms": 0.286413625,
+  "mean_reduction_pct": 29.283391075384813
+}

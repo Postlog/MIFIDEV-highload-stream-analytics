@@ -1,0 +1,94 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: stream-analytics
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stream-settings
+  namespace: stream-analytics
+data:
+  HTTP_ADDR: ":8080"
+  REDIS_ADDR: redis-master:6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stream-api
+  namespace: stream-analytics
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: stream-api}
+  template:
+    metadata:
+      labels: {app: stream-api}
+    spec:
+      containers:
+        - name: api
+          image: stream-analytics:local
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: {name: stream-settings}
+          ports:
+            - {name: http, containerPort: 8080}
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stream-api
+  namespace: stream-analytics
+  labels: {app: stream-api}
+spec:
+  selector: {app: stream-api}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: stream-api
+  namespace: stream-analytics
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: stream.test
+      http:
+        paths:
+          - path: /analyze
+            pathType: Exact
+            backend:
+              service: {name: stream-api, port: {name: http}}
+          - path: /metrics
+            pathType: Exact
+            backend:
+              service: {name: stream-api, port: {name: http}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: stream-api
+  namespace: stream-analytics
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: stream-api}
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

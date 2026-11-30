@@ -1,0 +1,27 @@
+{
+  "scenario": "steady",
+  "seed": 20261130,
+  "stream": "steady-1130-v1",
+  "events": 2500,
+  "warmup": 50,
+  "evaluated": 2450,
+  "relative_tolerance": 0.1,
+  "forecast_hits": {
+    "cpu": 2426,
+    "rps": 2430,
+    "both": 2418
+  },
+  "forecast_pct": {
+    "cpu": 99.0204081632653,
+    "rps": 99.18367346938776,
+    "both": 98.6938775510204
+  },
+  "detector": {
+    "tp": 32,
+    "fp": 131,
+    "tn": 2287,
+    "fn": 0
+  },
+  "fpr_pct": 5.417700578990901,
+  "recall_pct": 100.0
+}

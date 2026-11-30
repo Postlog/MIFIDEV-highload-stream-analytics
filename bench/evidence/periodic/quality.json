@@ -1,0 +1,26 @@
+{
+  "seed": 20261130,
+  "stream": "quality-1130-v1",
+  "events": 2500,
+  "warmup": 50,
+  "evaluated": 2450,
+  "relative_tolerance": 0.1,
+  "forecast_hits": {
+    "cpu": 2424,
+    "rps": 2430,
+    "both": 2416
+  },
+  "forecast_pct": {
+    "cpu": 98.93877551020408,
+    "rps": 99.18367346938776,
+    "both": 98.61224489795919
+  },
+  "detector": {
+    "tp": 32,
+    "fp": 297,
+    "tn": 2121,
+    "fn": 0
+  },
+  "fpr_pct": 12.28287841191067,
+  "recall_pct": 100.0
+}
