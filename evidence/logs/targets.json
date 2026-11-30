@@ -1,0 +1,77 @@
+[
+  {
+    "labels": {
+      "container": "api",
+      "endpoint": "http",
+      "instance": "10.244.0.12:8080",
+      "job": "stream-api",
+      "namespace": "stream-analytics",
+      "pod": "stream-api-7db85bb4cf-rhnl7",
+      "service": "stream-api"
+    },
+    "scrapeUrl": "http://10.244.0.12:8080/metrics",
+    "lastScrape": "2026-11-30T09:18:33.351424037Z",
+    "lastError": "",
+    "health": "up"
+  },
+  {
+    "labels": {
+      "container": "api",
+      "endpoint": "http",
+      "instance": "10.244.1.16:8080",
+      "job": "stream-api",
+      "namespace": "stream-analytics",
+      "pod": "stream-api-7db85bb4cf-bngmh",
+      "service": "stream-api"
+    },
+    "scrapeUrl": "http://10.244.1.16:8080/metrics",
+    "lastScrape": "2026-11-30T09:18:33.94678522Z",
+    "lastError": "",
+    "health": "up"
+  },
+  {
+    "labels": {
+      "container": "api",
+      "endpoint": "http",
+      "instance": "10.244.0.13:8080",
+      "job": "stream-api",
+      "namespace": "stream-analytics",
+      "pod": "stream-api-7db85bb4cf-wsmzj",
+      "service": "stream-api"
+    },
+    "scrapeUrl": "http://10.244.0.13:8080/metrics",
+    "lastScrape": "2026-11-30T09:18:34.50351029Z",
+    "lastError": "",
+    "health": "up"
+  },
+  {
+    "labels": {
+      "container": "api",
+      "endpoint": "http",
+      "instance": "10.244.1.17:8080",
+      "job": "stream-api",
+      "namespace": "stream-analytics",
+      "pod": "stream-api-7db85bb4cf-ggrsj",
+      "service": "stream-api"
+    },
+    "scrapeUrl": "http://10.244.1.17:8080/metrics",
+    "lastScrape": "2026-11-30T09:18:30.608743028Z",
+    "lastError": "",
+    "health": "up"
+  },
+  {
+    "labels": {
+      "container": "api",
+      "endpoint": "http",
+      "instance": "10.244.1.18:8080",
+      "job": "stream-api",
+      "namespace": "stream-analytics",
+      "pod": "stream-api-7db85bb4cf-z5tpj",
+      "service": "stream-api"
+    },
+    "scrapeUrl": "http://10.244.1.18:8080/metrics",
+    "lastScrape": "2026-11-30T09:18:31.945311004Z",
+    "lastError": "",
+    "health": "up"
+  }
+]

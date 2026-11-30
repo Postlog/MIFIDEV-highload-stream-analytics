@@ -1,0 +1,5 @@
+Redis and two API instances ready.
+Invalid payloads: 400; missing stream: 404.
+Fifty shared events across two instances; sample 51 flags CPU step, previous mean=30; cold/hot/bypass match.
+POST invalidated read on the other instance; previous outlier now belongs to the next baseline.
+Concurrent stream: 100 POST split across both processes, one coherent rolling window. Runtime profile and Prometheus metrics available.

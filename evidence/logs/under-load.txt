@@ -1,0 +1,22 @@
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                             SELECTOR
+deployment.apps/redis-master   1/1     1            1           13m     redis        docker.io/bitnamilegacy/redis:7.4.2-debian-12-r4   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+deployment.apps/stream-api     5/5     5            5           4m28s   api          stream-analytics:local                             app=stream-api
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/redis-headless   ClusterIP   None            <none>        6379/TCP   13m     app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master     ClusterIP   10.98.155.167   <none>        6379/TCP   13m     app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/stream-api       ClusterIP   10.103.35.26    <none>        80/TCP     4m28s   app=stream-api
+
+NAME                                   CLASS   HOSTS         ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/stream-api   nginx   stream.test   192.168.49.2   80      4m28s
+
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/stream-api   Deployment/stream-api   cpu: 352%/70%   2         5         5          4m28s
+
+NAME                                READY   STATUS    RESTARTS   AGE     IP            NODE               NOMINATED NODE   READINESS GATES
+pod/redis-master-69c464bbb5-2589l   1/1     Running   0          13m     10.244.1.11   sf-sentiment-m02   <none>           <none>
+pod/stream-api-7db85bb4cf-bngmh     1/1     Running   0          4m28s   10.244.1.16   sf-sentiment-m02   <none>           <none>
+pod/stream-api-7db85bb4cf-ggrsj     1/1     Running   0          2m59s   10.244.1.17   sf-sentiment-m02   <none>           <none>
+pod/stream-api-7db85bb4cf-rhnl7     1/1     Running   0          4m28s   10.244.0.12   sf-sentiment       <none>           <none>
+pod/stream-api-7db85bb4cf-wsmzj     1/1     Running   0          2m59s   10.244.0.13   sf-sentiment       <none>           <none>
+pod/stream-api-7db85bb4cf-z5tpj     1/1     Running   0          2m44s   10.244.1.18   sf-sentiment-m02   <none>           <none>

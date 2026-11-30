@@ -1,0 +1,35 @@
+[
+  {
+    "state": "firing",
+    "name": "StreamAnomalyBurst",
+    "query": "sum(increase(stream_anomalies_total{namespace=\"stream-analytics\"}[1m])) > 5",
+    "duration": 0,
+    "keepFiringFor": 0,
+    "labels": {
+      "namespace": "stream-analytics",
+      "severity": "warning"
+    },
+    "annotations": {
+      "summary": "За минуту сервис отметил больше пяти аномалий"
+    },
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "StreamAnomalyBurst",
+          "namespace": "stream-analytics",
+          "severity": "warning"
+        },
+        "annotations": {
+          "summary": "За минуту сервис отметил больше пяти аномалий"
+        },
+        "state": "firing",
+        "activeAt": "2026-11-30T09:15:19.948888687Z",
+        "value": "3.143680253607778e+02"
+      }
+    ],
+    "health": "ok",
+    "evaluationTime": 0.00026319,
+    "lastEvaluation": "2026-11-30T09:18:33.596101717Z",
+    "type": "alerting"
+  }
+]

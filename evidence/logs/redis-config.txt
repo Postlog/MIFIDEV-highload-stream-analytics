@@ -1,0 +1,10 @@
+maxmemory-clients
+0
+maxmemory-eviction-tenacity
+10
+maxmemory
+100663296
+maxmemory-samples
+5
+maxmemory-policy
+allkeys-lru

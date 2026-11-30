@@ -1,0 +1,11 @@
+NAME                                             REFERENCE               TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/stream-api   Deployment/stream-api   cpu: <unknown>/70%   2         5         2          59s
+
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/redis-master   1/1     1            1           10m
+deployment.apps/stream-api     2/2     2            2           59s
+
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/redis-master-69c464bbb5-2589l   1/1     Running   0          10m
+pod/stream-api-7db85bb4cf-bngmh     1/1     Running   0          59s
+pod/stream-api-7db85bb4cf-rhnl7     1/1     Running   0          59s

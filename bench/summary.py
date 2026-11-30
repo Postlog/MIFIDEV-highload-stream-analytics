@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 
 
@@ -64,11 +65,19 @@ if __name__ == "__main__":
     sub.add_parser("quality").add_argument("paths", type=Path, nargs="+")
     sub.add_parser("load").add_argument("path", type=Path)
     sub.add_parser("cache").add_argument("path", type=Path)
+    sub.add_parser("locust").add_argument("path", type=Path)
     args = p.parse_args()
     if args.command == "quality":
         quality(args.paths)
     elif args.command == "load":
         load(args.path)
+    elif args.command == "locust":
+        raw = args.path.read_text()
+        rows = [line.split() for line in raw.splitlines() if line.lstrip().startswith("Aggregated")]
+        stats, percentiles = rows
+        print(re.search(r"Starting Locust [0-9.]+", raw).group())
+        print(f"requests {stats[1]}, failures {stats[2]}, rate {stats[9]} req/s")
+        print(f"latency p50 {percentiles[1]} ms; p95 {percentiles[6]} ms; p99 {percentiles[8]} ms")
     else:
         data = json.loads(args.path.read_text())
         print("pair   mode  HTTP 200   mean ms    p95 ms")

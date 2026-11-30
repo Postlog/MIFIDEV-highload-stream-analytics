@@ -1,0 +1,47 @@
+=== RUN   TestAnalyze
+=== PAUSE TestAnalyze
+=== CONT  TestAnalyze
+=== RUN   TestAnalyze/empty
+=== PAUSE TestAnalyze/empty
+=== RUN   TestAnalyze/error.invalid_json
+=== PAUSE TestAnalyze/error.invalid_json
+=== RUN   TestAnalyze/error.damaged_history
+=== PAUSE TestAnalyze/error.damaged_history
+=== RUN   TestAnalyze/error.oversized_window
+=== PAUSE TestAnalyze/error.oversized_window
+=== RUN   TestAnalyze/success.warmup
+=== PAUSE TestAnalyze/success.warmup
+=== RUN   TestAnalyze/success.two_sigma_upper
+=== PAUSE TestAnalyze/success.two_sigma_upper
+=== RUN   TestAnalyze/success.two_sigma_lower
+=== PAUSE TestAnalyze/success.two_sigma_lower
+=== RUN   TestAnalyze/success.outside_band
+=== PAUSE TestAnalyze/success.outside_band
+=== RUN   TestAnalyze/success.constant
+=== PAUSE TestAnalyze/success.constant
+=== RUN   TestAnalyze/success.step_from_constant
+=== PAUSE TestAnalyze/success.step_from_constant
+=== CONT  TestAnalyze/empty
+=== CONT  TestAnalyze/success.warmup
+=== CONT  TestAnalyze/success.step_from_constant
+=== CONT  TestAnalyze/error.oversized_window
+=== CONT  TestAnalyze/success.outside_band
+=== CONT  TestAnalyze/success.two_sigma_upper
+=== CONT  TestAnalyze/success.two_sigma_lower
+=== CONT  TestAnalyze/error.damaged_history
+=== CONT  TestAnalyze/error.invalid_json
+=== CONT  TestAnalyze/success.constant
+--- PASS: TestAnalyze (0.00s)
+    --- PASS: TestAnalyze/empty (0.00s)
+    --- PASS: TestAnalyze/error.oversized_window (0.00s)
+    --- PASS: TestAnalyze/error.damaged_history (0.00s)
+    --- PASS: TestAnalyze/success.step_from_constant (0.00s)
+    --- PASS: TestAnalyze/success.outside_band (0.00s)
+    --- PASS: TestAnalyze/success.two_sigma_upper (0.00s)
+    --- PASS: TestAnalyze/success.warmup (0.00s)
+    --- PASS: TestAnalyze/error.invalid_json (0.00s)
+    --- PASS: TestAnalyze/success.two_sigma_lower (0.00s)
+    --- PASS: TestAnalyze/success.constant (0.00s)
+PASS
+ok  	stream-analytics	1.051s
+?   	stream-analytics/bench/load	[no test files]

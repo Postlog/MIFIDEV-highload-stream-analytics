@@ -30,9 +30,10 @@ kubectl -n ingress-nginx port-forward svc/ingress-nginx-controller 18080:80
 В другом терминале:
 
 ```sh
-curl -fsS http://localhost:18080/analyze?stream=demo \
+curl -fsS 'http://localhost:18080/analyze?stream=demo' \
   -H 'Host: stream.test' -H 'Content-Type: application/json' \
   --data '{"timestamp":"2026-11-30T10:00:00Z","cpu":42,"rps":500}'
+curl -fsS 'http://localhost:18080/analyze?stream=demo' -H 'Host: stream.test'
 curl -fsS http://localhost:18080/metrics -H 'Host: stream.test'
 kubectl -n stream-analytics get hpa,pods
 ```
@@ -51,4 +52,8 @@ go run ./bench/load --url http://localhost:18080 --host stream.test \
 
 Для повторной проверки точности выбери новый `stream`. Redis хранит ограниченное окно событий и вытесняет давно не использованные ключи по `allkeys-lru`. Учебный стенд рассчитан на локальную сеть.
 
-В Grafana открой дашборды трафика и аналитики, а алерт `StreamAnomalyBurst` проверь в Alertmanager. Он срабатывает при более пяти аномалиях за минуту.
+Grafana доступна после проброса `kubectl -n monitoring port-forward svc/monitor-grafana 3000:80`. Открой дашборды трафика и аналитики. Алерт `StreamAnomalyBurst` проверяется в Alertmanager на порту 9093 его сервиса. Он срабатывает при более пяти аномалиях за минуту.
+
+Сырые измерения — в `bench/evidence` и `evidence/logs`. Сводку локального теста можно восстановить командой `python3 bench/summary.py load bench/evidence/throughput.jsonl`.
+
+В Minikube через Ingress при 500 запросах/с за 5 минут получено 150 000 HTTP 200, p95 — 1,450 мс. При 1200 запросах/с за 75 секунд — 90 000 HTTP 200, p95 — 1,227 мс. HPA поднял число реплик с двух до пяти.

@@ -37,7 +37,7 @@ def measure(args):
             if snapshot(args.url, args.stream, mode) != bypass:
                 raise ValueError("snapshot changed")
             log = args.out / f"pair-{i}-{mode}.jsonl"
-            subprocess.run([str(args.driver), "-url", args.url, "-mode", mode, "-stream", args.stream,
+            subprocess.run([str(args.driver.resolve()), "-url", args.url, "-mode", mode, "-stream", args.stream,
                             "-rps", str(args.rps), "-duration", f"{args.seconds}s", "-out", str(log)],
                             check=True, stdout=subprocess.DEVNULL)
             total = json.loads(log.read_text().splitlines()[-1])

@@ -1,0 +1,2 @@
+docker image inspect stream-analytics:local --format '{{.Id}} {{.Size}}'
+sha256:94e13d9b185449fb7fbf403acac0e918ae1830cc2273b0f2815dd27ed16fae3d 9240760
